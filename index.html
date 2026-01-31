@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المصحف الشريف 📖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Scheherazade&family=Lateef&family=Tajawal&family=Cairo&family=Reem+Kufi&family=Almarai&display=swap" rel="stylesheet">
+
+<style>
+body {margin:0;font-family:'Amiri',serif;background:#fffaf0;color:#333;text-align:center;transition:0.5s;}
+body.dark{background:#111;color:#f0e6d2;}
+header{background:#33691e;color:white;padding:25px;font-size:2.4rem;font-weight:bold;box-shadow:0 4px 6px rgba(0,0,0,0.15);border-bottom:4px solid #cddc39;}
+nav{background:#8bc34a;padding:12px;box-shadow:0 2px 6px rgba(0,0,0,0.1);border-radius:12px;margin:10px auto;max-width:950px;}
+nav select, nav button{font-size:18px;padding:10px 18px;border-radius:12px;margin:5px;border:none;cursor:pointer;transition:0.3s;}
+nav select:hover, nav button:hover{background:#33691e;color:white;}
+#content,#hadithContent,#duaContent,#tajweed{max-width:950px;margin:25px auto;padding:30px;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,0.1);direction:rtl;text-align:justify;font-size:1.7rem;line-height:2.3;transition:0.5s;}
+body.dark #content,body.dark #hadithContent,body.dark #duaContent,body.dark #tajweed{background:#1c1c1c;color:#f0e6d2;}
+.suraTitle{text-align:center;font-size:2.5rem;color:#33691e;margin-bottom:25px;font-weight:bold;}
+.suraBism{text-align:center;font-size:2rem;margin:20px 0;color:#ff9800;font-weight:bold;}
+.suraEnd{text-align:center;font-size:2rem;margin:25px 0 15px 0;color:#ff9800;font-weight:bold;}
+.downloadBtn{display:block;margin:25px auto;background:#ff9800;color:white;padding:16px 35px;border:none;border-radius:15px;font-size:18px;cursor:pointer;font-weight:bold;transition:0.3s;}
+.downloadBtn:hover{background:#fb8c00;transform:scale(1.08);}
+#progressBar{position:fixed;top:0;left:0;height:6px;background:#ff9800;width:0%;z-index:1000;}
+.scrollBtn{position:fixed;bottom:20px;right:20px;background:#33691e;color:white;padding:12px 16px;border:none;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 4px 6px rgba(0,0,0,0.3);transition:0.3s;z-index:1000;}
+.scrollBtn:hover{background:#1b5e20;transform:scale(1.2);}
+.scrollBtn#downBtn{right:70px;}
+#searchContainer{margin:20px 0;}
+#searchInput,#hadithSearch,#duaSearch,#fontSelect{padding:10px 15px;font-size:16px;border-radius:8px;border:1px solid #ccc;margin:5px;}
+.ayah span{cursor:pointer;transition:0.3s;}
+.ayah span:hover{background:#ffeb3b;}
+#hadithList div,#duaList div{padding:18px;border-radius:12px;margin-bottom:12px;transition:0.3s;cursor:pointer;}
+#hadithList div{background:#f0f4c3;}
+#duaList div{background:#ffe0b2;}
+#hadithList div:hover{background:#e6ee9c;}
+#duaList div:hover{background:#ffd180;}
+body.dark #hadithList div{background:#333;color:#f0e6d2;}
+body.dark #hadithList div:hover{background:#444;}
+body.dark #duaList div{background:#333;color:#f0e6d2;}
+body.dark #duaList div:hover{background:#444;}
+#tajweed{background:#f5f5dc;}
+#tajweed h2{color:#33691e;text-align:center;margin-bottom:25px;font-size:2rem;}
+.rule{margin-bottom:18px;padding:20px;background:#f0f4c3;border-radius:12px;transition:0.3s;cursor:pointer;}
+body.dark #tajweed .rule{background:#333;color:#f0e6d2;}
+body.dark #tajweed .rule:hover{background:#444;transform:scale(1.02);}
+.rule h3{margin:0 0 8px 0;color:#827717;font-weight:bold;}
+.rule p{margin:0;line-height:2;font-size:1.2rem;}
+@media(max-width:768px){
+    #content,#tajweed,#hadithContent,#duaContent{padding:15px;font-size:1.4rem;}
+    nav select,nav button{font-size:16px;padding:8px 12px;}
+    .downloadBtn{padding:12px 25px;font-size:16px;}
+    #searchInput,#fontSelect,#hadithSearch,#duaSearch{width:80%;margin-bottom:10px;}
+}
+</style>
+</head>
+<body>
+
+<div id="progressBar"></div>
+<header>المصحف الشريف 📖</header>
+
+<nav>
+<button id="quranBtn">القرآن الكريم</button>
+<button id="hadithBtn">الأحاديث النبوية</button>
+<button id="duaBtn">الأدعية</button>
+<button id="tajweedBtn">التجويد</button>
+<button id="darkModeBtn">الوضع الليلي 🌙</button>
+<button id="chooseImageBtn">اختر صورة للخلفية 🖼️</button>
+<input type="file" id="imageInput" accept="image/*" style="display:none;">
+<select id="fontSelect">
+<option value="'Amiri', serif">أميري</option>
+<option value="'Scheherazade', serif">شهرزاد</option>
+<option value="'Lateef', serif">لطيف</option>
+<option value="'Tajawal', sans-serif">تاجوول</option>
+<option value="'Cairo', sans-serif">كايرو</option>
+<option value="'Reem Kufi', sans-serif">ريم كوفي</option>
+<option value="'Almarai', sans-serif">المراعي</option>
+</select>
+</nav>
+
+<div id="searchContainer">
+<input type="text" id="searchInput" placeholder="ابحث باسم السورة أو نصها">
+<input type="text" id="hadithSearch" placeholder="ابحث في الأحاديث..." style="display:none;">
+<input type="text" id="duaSearch" placeholder="ابحث في الأدعية..." style="display:none;">
+</div>
+
+<div id="content"></div>
+<div id="hadithContent" style="display:none;"><div id="hadithList"></div></div>
+<div id="duaContent" style="display:none;"><div id="duaList"></div></div>
+<div id="tajweed" style="display:none;">
+<h2>قواعد التجويد التفصيلية 📖</h2>
+<div class="rule"><h3>1- الإدغام</h3><p>هو إدخال حرف ساكن في حرف متحرك بحيث يندمجان فينطقان كحرف واحد مشدد.</p></div>
+<div class="rule"><h3>2- الإخفاء</h3><p>نطق النون الساكنة أو التنوين بغنة بين الإظهار والإدغام.</p></div>
+<div class="rule"><h3>3- الإظهار</h3><p>نطق النون الساكنة أو التنوين بوضوح عند الحروف الحلقية.</p></div>
+<div class="rule"><h3>4- القلقلة</h3><p>رجوع الحروف القلقلة عند السكون بقليل من الصفير.</p></div>
+<div class="rule"><h3>5- مدود الحروف</h3><p>تمديد حرف المد عند الوقف أو الوصل.</p></div>
+</div>
+
+<button class="scrollBtn" id="upBtn">⬆</button>
+<button class="scrollBtn" id="downBtn">⬇</button>
+
+<script>
+// --- البيانات ---
+let suras=[],currentIndex=0;
+fetch('https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/quran.json')
+.then(res=>res.json())
+.then(data=>{ suras=data; displaySura(0); });
+
+const content=document.getElementById('content');
+const searchInput=document.getElementById('searchInput');
+const hadithSearch=document.getElementById('hadithSearch');
+const duaSearch=document.getElementById('duaSearch');
+const fontSelect=document.getElementById('fontSelect');
+const hadithList=document.getElementById('hadithList');
+const duaList=document.getElementById('duaList');
+
+// --- عرض السورة ---
+function displaySura(index){
+currentIndex=index;
+const sura=suras[index];
+if(!sura||!sura.verses)return;
+content.innerHTML='';
+const bism=document.createElement('div');bism.className='suraBism';bism.textContent='بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيم';content.appendChild(bism);
+const title=document.createElement('div');title.className='suraTitle';title.textContent=`${index+1} - سورة ${sura.name}`;content.appendChild(title);
+const p=document.createElement('div');p.className='ayah';
+sura.verses.forEach((v,i)=>{const span=document.createElement('span');span.textContent=v.text+` (${i+1}) `;span.onclick=()=>{highlightAyah(span)};p.appendChild(span);});
+content.appendChild(p);
+const end=document.createElement('div');end.className='suraEnd';end.textContent='صدق الله العظيم';content.appendChild(end);
+const btn=document.createElement('button');btn.className='downloadBtn';btn.textContent='تحميل السورة';
+btn.onclick=()=>{
+let text='بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيم\n\n';
+sura.verses.forEach((v,i)=>{text+=(i+1)+' - '+v.text+'\n\n';});
+text+='صدق الله العظيم';
+const blob=new Blob([new Uint8Array([0xEF,0xBB,0xBF]),text],{type:'text/plain;charset=utf-8'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=sura.name+'.txt';a.click();
+};
+content.appendChild(btn);
+content.style.fontFamily=fontSelect.value;
+}
+
+// --- تمييز الآية ---
+function highlightAyah(span){document.querySelectorAll('.ayah span').forEach(s=>s.style.background='none');span.style.background='#ffeb3b';span.scrollIntoView({behavior:'smooth',block:'center'});}
+
+// --- الوضع الليلي ---
+document.getElementById('darkModeBtn').onclick=()=>{document.body.classList.toggle('dark');}
+
+// --- أزرار الصعود والنزول ---
+document.getElementById('upBtn').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('downBtn').onclick=()=>{window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}
+
+// --- شريط التقدم ---
+window.addEventListener('scroll',()=>{const progress=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;document.getElementById('progressBar').style.width=progress+'%';});
+
+// --- البحث في القرآن ---
+searchInput.addEventListener('input',()=>{
+const val=searchInput.value.trim().toLowerCase();
+if(!val){displaySura(currentIndex);return;}
+let foundIndex=suras.findIndex(s=>s.name.toLowerCase().includes(val)||s.verses.some(v=>v.text.toLowerCase().includes(val)));
+if(foundIndex!==-1) displaySura(foundIndex);
+});
+
+// --- تغيير الخط ---
+fontSelect.onchange=()=>{content.style.fontFamily=fontSelect.value;}
+
+// --- الأحاديث ---
+const hadiths=[
+{number:1,text:'عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: "إنما الأعمال بالنيات."',المصدر:'صحيح البخاري'},
+{number:2,text:'عن عبد الله بن عمر رضي الله عنهما قال: سمعت رسول الله ﷺ يقول: "الدين النصيحة."',المصدر:'صحيح مسلم'},
+{number:3,text:'عن عائشة رضي الله عنها قالت: "كان النبي ﷺ أطيب الناس ريحاً."',المصدر:'سنن الترمذي'},
+{number:4,text:'عن أنس رضي الله عنه قال: "كان رسول الله ﷺ يكثر من الاستغفار."',المصدر:'صحيح البخاري'},
+{number:5,text:'عن ابن مسعود رضي الله عنه قال: "لا تزول قدما عبد يوم القيامة حتى يسأل عن عمره فيما أفناه."',المصدر:'سنن الترمذي'}
+];
+function displayHadiths(list){hadithList.innerHTML='';list.forEach(h=>{const div=document.createElement('div');div.innerHTML=`<h3>الحديث ${h.number} - ${h.المصدر}</h3><p>${h.text}</p>`;hadithList.appendChild(div);});}
+displayHadiths(hadiths);
+hadithSearch.addEventListener('input',()=>{const val=hadithSearch.value.trim().toLowerCase();displayHadiths(hadiths.filter(h=>h.text.toLowerCase().includes(val)||h.المصدر.toLowerCase().includes(val)));});
+
+// --- الأدعية ---
+const duas=[
+{number:1,text:'اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل، وضلع الدين وغلبة الرجال.'},
+{number:2,text:'اللهم اهدني لأحسن الأعمال، والأخلاق، لا يهدي لأحسنها إلا أنت، واصرف عني سيئها لا يصرف عني سيئها إلا أنت.'},
+{number:3,text:'اللهم اجعلني من الذين يستمعون القول فيتبعون أحسنه.'},
+{number:4,text:'اللهم اجعل القرآن ربيع قلبي ونور صدري وجلاء حزني وذهاب همي.'},
+{number:5,text:'ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.'}
+];
+function displayDuas(list){duaList.innerHTML='';list.forEach(d=>{const div=document.createElement('div');div.innerHTML=`<h3>دعاء ${d.number}</h3><p>${d.text}</p>`;duaList.appendChild(div);});}
+displayDuas(duas);
+duaSearch.addEventListener('input',()=>{const val=duaSearch.value.trim().toLowerCase();displayDuas(duas.filter(d=>d.text.toLowerCase().includes(val)));});
+
+// --- اختيار صورة الخلفية ---
+const chooseImageBtn=document.getElementById('chooseImageBtn');
+const imageInput=document.getElementById('imageInput');
+chooseImageBtn.addEventListener('click',()=>{imageInput.click();});
+imageInput.addEventListener('change',(e)=>{
+const file=e.target.files[0];
+if(file){
+const reader=new FileReader();
+reader.onload=function(event){
+['content','hadithContent','duaContent'].forEach(id=>{
+const el=document.getElementById(id);
+el.style.backgroundImage=`url(${event.target.result})`;
+el.style.backgroundSize='cover';
+el.style.backgroundPosition='center';
+});
+};
+reader.readAsDataURL(file);
+}
+});
+
+// --- تبديل الأقسام ---
+document.getElementById('quranBtn').onclick=()=>{content.style.display='block';document.getElementById('hadithContent').style.display='none';document.getElementById('duaContent').style.display='none';document.getElementById('tajweed').style.display='none';searchInput.style.display='inline-block';hadithSearch.style.display='none';duaSearch.style.display='none';}
+document.getElementById('hadithBtn').onclick=()=>{content.style.display='none';document.getElementById('hadithContent').style.display='block';document.getElementById('duaContent').style.display='none';document.getElementById('tajweed').style.display='none';searchInput.style.display='none';hadithSearch.style.display='inline-block';duaSearch.style.display='none';}
+document.getElementById('duaBtn').onclick=()=>{content.style.display='none';document.getElementById('hadithContent').style.display='none';document.getElementById('duaContent').style.display='block';document.getElementById('tajweed').style.display='none';searchInput.style.display='none';hadithSearch.style.display='none';duaSearch.style.display='inline-block';}
+document.getElementById('tajweedBtn').onclick=()=>{content.style.display='none';document.getElementById('hadithContent').style.display='none';document.getElementById('duaContent').style.display='none';document.getElementById('tajweed').style.display='block';searchInput.style.display='none';hadithSearch.style.display='none';duaSearch.style.display='none';}
+</script>
+
+</body>
+</html>
